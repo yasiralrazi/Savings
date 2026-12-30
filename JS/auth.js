@@ -1,0 +1,30 @@
+const digits = v => v.replace(/[০-৯]/g, c => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[\s-]/g, "");
+const ERRORS = { taken: "এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।", wrong: "ইমেইল বা পাসওয়ার্ড ভুল।", input: "দেওয়া তথ্য ঠিক নেই।", wait: "অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।" };
+const say = t => $("authMsg").textContent = t;
+if (location.hash === "#again") say("আবার লগইন করুন।");
+document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => {
+  const i = $(b.dataset.eye);
+  i.type = i.type === "password" ? "text" : "password";
+});
+$("auth").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, action = form.dataset.action, signup = action === "signup";
+  const phone = signup ? digits($("phone").value) : "";
+  if (signup && !/^(\+?88)?01[3-9]\d{8}$/.test(phone)) return say("সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।");
+  if (signup && $("pass").value !== $("pass2").value) return say("দুটি পাসওয়ার্ড মিলছে না।");
+  if (!SCRIPT_URL.startsWith("https://")) return say("js/config.js ফাইলে Apps Script URL বসানো হয়নি।");
+  const button = form.querySelector(".btn");
+  button.disabled = true;
+  say("অপেক্ষা করুন…");
+  try {
+    const data = await api({ action, email: $("email").value.trim().toLowerCase(), phone, name: signup ? $("name").value.trim() : "", pass: $("pass").value });
+    if (data.token) {
+      store("session", { user: data.user, token: data.token });
+      if (signup) store("profile:" + data.user, { name: $("name").value.trim(), phone });
+      location.href = "dashboard.html";
+      return;
+    }
+    say(ERRORS[data.error] || "কাজ হয়নি। আবার চেষ্টা করুন।");
+  } catch { say("সার্ভারে যাওয়া যাচ্ছে না। ইন্টারনেট দেখুন।"); }
+  button.disabled = false;
+};
