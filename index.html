@@ -217,7 +217,7 @@ footer{border-radius:36px 36px 0 0;margin-top:48px}
 <section id="how">
     <h2 class="title">কীভাবে কাজ করে</h2>
     <div class="cards">
-      <div><i>১</i><b>অ্যাকাউন্ট খুলুন</b><p>ইউজারনেম আর পাসওয়ার্ড দিন।</p></div>
+      <div><i>১</i><b>অ্যাকাউন্ট খুলুন</b><p>ইমেইল, ফোন আর পাসওয়ার্ড দিন।</p></div>
       <div><i>২</i><b>টাকা আলাদা রাখুন</b><p>নিজের ব্যাংক বা মাটির ব্যাংকে।</p></div>
       <div><i>৩</i><b>হিসাব লিখুন</b><p>দিনে চাপুন, অথবা অঙ্ক লিখুন।</p></div>
       <div><i>৪</i><b>অগ্রগতি দেখুন</b><p>মাস আর বছরের চার্টে।</p></div>
@@ -233,7 +233,8 @@ footer{border-radius:36px 36px 0 0;margin-top:48px}
 <form id="auth" class="row">
   <h2>এবার আপনার গল্প</h2>
   <p class="muted">নিজের অ্যাকাউন্টে ঢুকুন, অথবা নতুন অ্যাকাউন্ট খুলুন।</p>
-  <input id="user" placeholder="ইউজারনেম (ইংরেজিতে)" aria-label="ইউজারনেম" autocomplete="username" autocapitalize="none" required pattern="[A-Za-z][A-Za-z0-9_.]{2,19}" title="৩–২০ অক্ষর, শুরুতে ইংরেজি বর্ণ">
+  <input id="email" type="email" placeholder="ইমেইল" aria-label="ইমেইল" autocomplete="username" autocapitalize="none" required>
+  <input id="phone" type="tel" placeholder="ফোন নম্বর (নতুন অ্যাকাউন্টের জন্য), 01XXXXXXXXX" aria-label="ফোন নম্বর" autocomplete="tel">
   <input id="pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" aria-label="পাসওয়ার্ড" autocomplete="current-password" required minlength="8">
   <button class="primary" value="login">সাইন ইন</button>
   <button value="signup">নতুন অ্যাকাউন্ট খুলুন</button>
@@ -291,6 +292,9 @@ footer{border-radius:36px 36px 0 0;margin-top:48px}
 <div id="toast" class="row" role="status"><span id="msg"></span><button id="undo">ফিরিয়ে নিন</button></div>
 
 <script>
+// ↓↓ শুধু এখানে আপনার Apps Script Web app URL বসান (শেষে /exec থাকবে) ↓↓
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyZPzjX4dE-wIUfnxhcoYlw0sqX2Nu_qwRDlpACsS3lNITQOGZKAzTX4uln_HsGUof-/exec";
+
 const $ = id => document.getElementById(id);
 const ALL = 66795; // 1 + 2 + ... + 365
 const MONTHS = "জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর".split(" ");
@@ -449,7 +453,8 @@ function keep() {
 }
 
 async function api(body) {
-  const res = await fetch("/api/sheet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  // Content-Type হেডার দেওয়া যাবে না, দিলে Apps Script CORS error দেয়
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(body) });
   if (!res.ok) throw new Error();
   return res.json();
 }
@@ -539,18 +544,28 @@ $("add").onsubmit = e => {
 };
 $("auth").onsubmit = async e => {
   e.preventDefault();
+  const action = e.submitter?.value || "login";
+  const phone = $("phone").value.replace(/[০-৯]/g, c => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[\s-]/g, "");
+  if (action === "signup" && !/^(\+?88)?01[3-9]\d{8}$/.test(phone)) {
+    $("authMsg").textContent = "সঠিক ফোন নম্বর দিন (01XXXXXXXXX)।";
+    return;
+  }
+  if (!SCRIPT_URL.startsWith("https://")) {
+    $("authMsg").textContent = "কোডে Apps Script URL বসানো হয়নি।";
+    return;
+  }
   const buttons = $("auth").querySelectorAll("button");
   buttons.forEach(b => b.disabled = true);
   $("authMsg").textContent = "অপেক্ষা করুন…";
   try {
-    const data = await api({ action: e.submitter?.value || "login", user: $("user").value.trim().toLowerCase(), pass: $("pass").value });
+    const data = await api({ action, email: $("email").value.trim().toLowerCase(), phone, pass: $("pass").value });
     if (data.token) {
       session = { user: data.user, token: data.token };
       store("session", session);
       $("auth").reset();
       $("authMsg").textContent = "";
       start();
-    } else $("authMsg").textContent = ({ taken: "এই ইউজারনেম আগে থেকেই আছে।", wrong: "ইউজারনেম বা পাসওয়ার্ড ভুল।", wait: "অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।" })[data.error] || "কাজ হয়নি। আবার চেষ্টা করুন।";
+    } else $("authMsg").textContent = ({ taken: "এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।", wrong: "ইমেইল বা পাসওয়ার্ড ভুল।", input: "ইমেইল, ফোন বা পাসওয়ার্ড ঠিক নেই।", wait: "অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।" })[data.error] || "কাজ হয়নি। আবার চেষ্টা করুন।";
   } catch { $("authMsg").textContent = "সার্ভারে যাওয়া যাচ্ছে না। ইন্টারনেট দেখুন।"; }
   buttons.forEach(b => b.disabled = false);
 };
@@ -560,7 +575,7 @@ theme(load("theme", "lavender"));
 const menu = open => { $("links").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); };
 $("menu").onclick = () => menu(!$("links").classList.contains("open"));
 $("links").onclick = () => menu(false);
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { $("auth").scrollIntoView(); $("user").focus({ preventScroll: true }); });
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { $("auth").scrollIntoView(); $("email").focus({ preventScroll: true }); });
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("js");
   const seen = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("seen")), { threshold: .2 });
