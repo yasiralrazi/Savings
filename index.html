@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f7f6ff;--card:#fff;--ink:#2d2a45;--muted:#605d7a;--moss:#5b4bb7;--on:#fff;--gold:#bfeeda;--line:#e3e0f5}
+:root[data-theme=sky]{--paper:#f2f9ff;--moss:#1f6699;--gold:#ffe8a3;--line:#d8e9f7}
+:root[data-theme=peach]{--paper:#fff7f3;--moss:#a8456a;--gold:#ffd9c2;--line:#f5e0d8}
+.themes button{width:44px;border-radius:50%;border:8px solid var(--card)}
+form input{flex:1;min-width:0}
+#auth input{flex:none;width:100%}
+#auth{flex-direction:column;align-items:stretch;max-width:360px;margin:32px auto}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali",Arial,sans-serif;background:var(--paper);color:var(--ink);padding:20px 12px 90px;line-height:1.6}
+main{max-width:640px;margin:auto}
+h1{color:var(--moss);font-size:26px}
+h2{font-size:19px}
+.muted{color:var(--muted);font-size:14px}
+button,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px}
+button{cursor:pointer;transition:transform .15s,background .25s}
+button:active{transform:scale(.92)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+.primary{background:var(--moss);color:var(--on);border-color:var(--moss);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+section,form{margin-top:16px}
+#total{display:block;font-size:44px;font-weight:700;line-height:1.3}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .8s cubic-bezier(.3,1.4,.5,1)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px;text-align:center}
+.grid button{padding:4px 0;min-height:56px;line-height:1.3}
+.grid small{display:block;font-size:11px;color:var(--muted)}
+.grid .saved{background:var(--gold);border-color:var(--gold)}
+.grid .saved small{color:var(--ink)}
+.grid .saved b::after{content:" ✓"}
+.grid .today{border:3px solid var(--moss)}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.18) rotate(-4deg)}}
+.next{animation:next .3s}.prev{animation:prev .3s}
+@keyframes next{from{opacity:0;transform:translateX(30px)}}
+@keyframes prev{from{opacity:0;transform:translateX(-30px)}}
+#months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#months button{padding:0;border:0;background:none;height:90px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px}
+#months i{display:block;background:var(--gold);border-radius:4px;min-height:3px;transition:height .6s}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:var(--ink);color:var(--paper);border-radius:12px;padding:8px 8px 8px 16px;transform:translateY(160%);visibility:hidden;transition:.3s;z-index:2}
+#toast.show{transform:none;visibility:visible}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 2s ease-in forwards;z-index:3}
+@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+html{scroll-behavior:smooth}
+#landing{max-width:640px;margin:auto}
+.hero{text-align:center;padding:40px 0 24px}
+.hero h1{font-size:clamp(30px,9vw,48px);line-height:1.3}
+.hero .row{justify-content:center;margin-top:18px}
+.story{margin:28px 0 28px 8px;border-left:4px solid var(--gold);padding-left:18px}
+.story strong{display:block;font-size:32px;color:var(--moss)}
+.tips{background:var(--card);border-radius:18px;padding:18px 18px 18px 36px}
+.js .story{opacity:0;transform:translateY(30px);transition:.6s}
+.js .story.seen{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .story{opacity:1;transform:none}}
+body:has(#landing:not([hidden])){padding-top:0}
+#landing{max-width:760px}
+nav{position:sticky;top:0;z-index:4;background:var(--card);border-bottom:1px solid var(--line);margin:0 -12px;padding:8px 12px}
+nav b{color:var(--moss);font-size:20px}
+#links{display:none;width:100%}
+#links.open{display:grid}
+#links a{padding:10px 4px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+@media(min-width:700px){#menu{display:none}#links,#links.open{display:flex;width:auto;gap:18px}#links a{border:0}}
+section[id],form[id=auth]{scroll-margin-top:72px}
+.hero{margin:0 -12px;padding:56px 20px;background:linear-gradient(110deg,#d5f3ee,#fff 50%,#ffe4d1);color:#2d2a45}
+.hero h1{color:var(--moss)}
+.hero .muted{color:#4d4a66}
+.hero button:not(.primary){background:#fff;color:#2d2a45}
+.title{text-align:center;color:var(--moss);font-size:24px;margin:36px 0 14px}
+.title::before{content:"✦ ";color:#d9822b}
+.time{display:flex;overflow-x:auto;gap:8px;text-align:center;padding-bottom:8px}
+.time div{flex:1 0 110px;border-top:3px solid var(--line);padding-top:10px;font-size:14px}
+.time b{display:block;color:var(--moss)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards div,details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 4px 12px #5b4bb714}
+.cards div{text-align:center;font-size:14px}
+.cards i{display:block;font-size:30px;font-style:normal}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+footer{margin:32px -12px -90px;padding:24px 12px;background:var(--moss);color:var(--on);text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Hind Siliguri",sans-serif;overflow-x:hidden}
+h1,h2,#total,nav b,.story strong{font-family:"Baloo Da 2",sans-serif}
+button{border-radius:30px}
+.primary{background:linear-gradient(120deg,var(--moss),color-mix(in srgb,var(--moss),#ff7aa8 45%));border:0;box-shadow:0 8px 20px color-mix(in srgb,var(--moss) 35%,transparent)}
+.grid button{border-radius:12px}
+nav b::before{content:"৳";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:50%;background:#ffd45c;color:#6b4a00}
+.hero{background:radial-gradient(circle at 8% 15%,#bff0e4 0,transparent 45%),radial-gradient(circle at 95% 25%,#ffd9c2 0,transparent 45%),radial-gradient(circle at 50% 100%,#e2dcff 0,transparent 60%),#fff;border-radius:0 0 36px 36px;padding-top:24px}
+.hero svg{width:min(230px,65vw);display:block;margin:0 auto 8px}
+.coin{animation:drop 2.4s ease-in infinite}
+.coin+.coin{animation-delay:1.2s}
+@keyframes drop{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}80%,100%{transform:translateY(105px);opacity:0}}
+.hero h1{font-weight:800;line-height:1.35}
+.title{font-size:28px;margin-top:48px}
+.title::before{content:none}
+.title::after{content:"";display:block;width:56px;height:5px;margin:6px auto 0;border-radius:5px;background:#ffb84d}
+#goal{background:var(--card);border-radius:24px;padding:4px 20px 20px;margin-top:40px;text-align:center;box-shadow:0 12px 30px #5b4bb718}
+.time div{border:0;background:var(--card);border-radius:18px;padding:14px 8px;box-shadow:inset 0 5px #ffb84d,0 4px 12px #5b4bb714}
+.cards{gap:14px}
+.cards div{border:0;border-radius:22px;padding:18px 12px;background:#e6f8f2;color:#2d2a45}
+.cards div:nth-child(2){background:#efeaff}
+.cards div:nth-child(3){background:#fff0e3}
+.cards div:nth-child(4){background:#e5f3ff}
+.cards i{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;color:var(--moss)}
+.story{position:relative;border:0;margin:18px 0;padding:20px;background:var(--card);border-radius:24px;box-shadow:0 10px 26px #5b4bb718}
+.story strong{display:inline-block;margin-top:8px;padding:2px 20px;border-radius:30px;background:#fff0c2;color:#6b4a00}
+.tips{border-radius:24px;box-shadow:0 10px 26px #5b4bb718}
+.tips li{margin:8px 0}
+details{border:0;border-radius:18px}
+summary{list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::after{content:"+";font-size:22px;color:var(--moss)}
+details[open] summary::after{content:"−"}
+form#auth{background:var(--card);border-radius:28px;padding:24px 18px;text-align:center;box-shadow:0 16px 40px #5b4bb72b}
+#auth input{border-radius:30px;padding-inline:18px}
+footer{border-radius:36px 36px 0 0;margin-top:48px}
+</style>
+</head>
+<body>
+<div id="landing" hidden>
+  <nav class="row">
+    <b>Savings 2027</b>
+    <button id="menu" aria-label="মেনু" aria-expanded="false">☰</button>
+    <div id="links">
+      <a href="#goal">লক্ষ্য</a><a href="#story">গল্প</a><a href="#how">নিয়ম</a><a href="#faq">প্রশ্নোত্তর</a><a href="#auth">সাইন ইন</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <svg viewBox="0 0 220 180" aria-hidden="true">
+      <g class="coin"><circle cx="100" cy="22" r="14" fill="#ffd45c" stroke="#d99a16" stroke-width="3"/><text x="100" y="28" text-anchor="middle" font-size="17" fill="#8a5a00">৳</text></g>
+      <g class="coin"><circle cx="122" cy="16" r="11" fill="#ffd45c" stroke="#d99a16" stroke-width="3"/></g>
+      <rect x="55" y="52" width="110" height="118" rx="30" fill="#ffffffb3" stroke="#5b4bb7" stroke-width="4"/>
+      <rect x="72" y="40" width="76" height="16" rx="7" fill="#5b4bb7"/>
+      <g fill="#ffd45c" stroke="#d99a16" stroke-width="2">
+        <ellipse cx="88" cy="154" rx="22" ry="8"/><ellipse cx="132" cy="154" rx="22" ry="8"/><ellipse cx="110" cy="142" rx="22" ry="8"/><ellipse cx="90" cy="130" rx="22" ry="8"/><ellipse cx="130" cy="128" rx="22" ry="8"/><ellipse cx="112" cy="115" rx="22" ry="8"/>
+      </g>
+      <path d="M35 80v18M26 89h18M188 55v14M181 62h14M190 130v18M181 139h18" stroke="#ffb84d" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h1>১ টাকা দিয়ে শুরু, বছর শেষে ৳৬৬,৭৯৫</h1>
+    <p class="muted">প্রথম দিনে ৳১, দ্বিতীয় দিনে ৳২, এভাবে ৩৬৫ দিন। ছোট অভ্যাস থেকে বড় সঞ্চয়।</p>
+    <div class="row">
+      <button class="primary" data-go>শুরু করুন</button>
+      <button data-go>সাইন ইন</button>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="title">সঞ্চয়ের টাইমলাইন</h2>
+    <div class="time">
+      <div><b>১ জানুয়ারি</b>শুরু, ৳১</div>
+      <div><b>৩১ জানুয়ারি</b>৳৪৯৬</div>
+      <div><b>৩০ জুন</b>৳১৬,৪৭১</div>
+      <div><b>৩০ সেপ্টেম্বর</b>৳৩৭,৪০১</div>
+      <div><b>৩১ ডিসেম্বর</b>৳৬৬,৭৯৫</div>
+    </div>
+  </section>
+  <section id="goal">
+    <h2 class="title">আমাদের লক্ষ্য</h2>
+    <p>সঞ্চয়কে সহজ আর আনন্দের অভ্যাস বানানো। বড় অঙ্কের চিন্তা না করে প্রতিদিন একটা ছোট ঘর পূরণ করুন, আর চোখের সামনে দেখুন জমা বাড়ছে।</p>
+  </section>
+  <section>
+    <h2 class="title">কেন সঞ্চয় করবেন?</h2>
+    <div class="cards">
+      <div><i>🛟</i><b>জরুরি সময়</b><p>হঠাৎ অসুখ বা বিপদে নিজের টাকাই ভরসা।</p></div>
+      <div><i>🎓</i><b>স্বপ্ন পূরণ</b><p>পড়াশোনা, ভ্রমণ বা ছোট ব্যবসার পুঁজি।</p></div>
+      <div><i>🤝</i><b>ঋণ থেকে দূরে</b><p>ছোট দরকারে ধার করতে হয় কম।</p></div>
+      <div><i>🌱</i><b>ভালো অভ্যাস</b><p>ভেবে খরচ করা শেখা হয়।</p></div>
+    </div>
+  </section>
+
+  <section id="story"><h2 class="title">একটা গল্প</h2></section>
+  <p>রিমির গল্পটা শুনুন। (গল্পটা কাল্পনিক, হিসাবটা আসল।)</p>
+  <article class="story">
+    <h2>জানুয়ারি: একটা কয়েন</h2>
+    <p>মাসের শেষে রিমির হাতে কখনো কিছু থাকত না। ১ তারিখে সে ভাবল, এক টাকা তো রাখাই যায়। মাস শেষে জমল:</p>
+    <strong>৳৪৯৬</strong>
+  </article>
+  <article class="story">
+    <h2>মার্চ: অভ্যাস তৈরি হলো</h2>
+    <p>রোজ রাতে টাকা রাখা এখন দাঁত মাজার মতো সহজ। এক কাপ বাড়তি চা বাদ দিলেই দিনের টাকা উঠে আসে।</p>
+    <strong>৳৪,০৯৫</strong>
+  </article>
+  <article class="story">
+    <h2>জুন: কঠিন সময়</h2>
+    <p>হঠাৎ খরচ বাড়ল, কয়েকটা দিন বাদ গেল। রিমি থামল না। হাতে টাকা আসতেই বাদ পড়া দিনগুলো পূরণ করল।</p>
+    <strong>৳১৬,৪৭১</strong>
+  </article>
+  <article class="story">
+    <h2>সেপ্টেম্বর: ভরসা</h2>
+    <p>বাসায় জরুরি দরকার পড়ল। এবার কারও কাছে হাত পাততে হলো না।</p>
+    <strong>৳৩৭,৪০১</strong>
+  </article>
+  <article class="story">
+    <h2>ডিসেম্বর: শেষ ঘর</h2>
+    <p>শেষ মাসটাই সবচেয়ে ভারী, শুধু এই মাসেই ৳১০,৮৫০। তাই আগে থেকে পরিকল্পনা রাখা ভালো। বছর শেষে রিমির জমা:</p>
+    <strong>৳৬৬,৭৯৫</strong>
+  </article>
+
+  <h2>সঞ্চয় নিয়ে কিছু কথা</h2>
+  <ul class="tips">
+    <li>আয় হাতে পেলে আগে সঞ্চয়ের টাকা আলাদা করুন, তারপর খরচ।</li>
+    <li>জমার টাকা রোজকার খরচের টাকা থেকে দূরে রাখুন।</li>
+    <li>আয় বেশি থাকা মাসে বড় অঙ্কের দিনগুলো পূরণ করে রাখুন।</li>
+    <li>একটা লক্ষ্য ঠিক করুন: জরুরি তহবিল, পড়াশোনা বা ছোট ব্যবসা।</li>
+    <li>এই অ্যাপ শুধু হিসাব রাখে। টাকা থাকে আপনার কাছেই।</li>
+  </ul>
+<section id="how">
+    <h2 class="title">কীভাবে কাজ করে</h2>
+    <div class="cards">
+      <div><i>১</i><b>অ্যাকাউন্ট খুলুন</b><p>ইউজারনেম আর পাসওয়ার্ড দিন।</p></div>
+      <div><i>২</i><b>টাকা আলাদা রাখুন</b><p>নিজের ব্যাংক বা মাটির ব্যাংকে।</p></div>
+      <div><i>৩</i><b>হিসাব লিখুন</b><p>দিনে চাপুন, অথবা অঙ্ক লিখুন।</p></div>
+      <div><i>৪</i><b>অগ্রগতি দেখুন</b><p>মাস আর বছরের চার্টে।</p></div>
+    </div>
+  </section>
+  <section id="faq">
+    <h2 class="title">সাধারণ জিজ্ঞাসা</h2>
+    <details><summary>আমার টাকা কি এখানে জমা থাকে?</summary><p>না। অ্যাপ শুধু হিসাব রাখে, টাকা আপনার কাছেই থাকে।</p></details>
+    <details><summary>কোনো দিন বাদ গেলে?</summary><p>পরে যেকোনো সময় পূরণ করতে পারবেন।</p></details>
+    <details><summary>আমার হিসাব কে দেখতে পায়?</summary><p>আপনি নিজে, আর এই সাইটের পরিচালক।</p></details>
+    <details><summary>পাসওয়ার্ড ভুলে গেলে?</summary><p>সাইটের পরিচালককে জানান। অ্যাকাউন্ট নতুন করে খুলতে হলে আগের হিসাব মুছে যাবে।</p></details>
+  </section>
+<form id="auth" class="row">
+  <h2>এবার আপনার গল্প</h2>
+  <p class="muted">নিজের অ্যাকাউন্টে ঢুকুন, অথবা নতুন অ্যাকাউন্ট খুলুন।</p>
+  <input id="user" placeholder="ইউজারনেম (ইংরেজিতে)" aria-label="ইউজারনেম" autocomplete="username" autocapitalize="none" required pattern="[A-Za-z][A-Za-z0-9_.]{2,19}" title="৩–২০ অক্ষর, শুরুতে ইংরেজি বর্ণ">
+  <input id="pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" aria-label="পাসওয়ার্ড" autocomplete="current-password" required minlength="8">
+  <button class="primary" value="login">সাইন ইন</button>
+  <button value="signup">নতুন অ্যাকাউন্ট খুলুন</button>
+  <p id="authMsg" role="alert"></p>
+</form>
+<footer><b>Savings 2027</b><p>ছোট সঞ্চয়, বড় ভরসা।</p></footer>
+</div>
+<main hidden>
+  <header class="row">
+    <h1>Savings 2027</h1>
+    <button id="logout">সাইন আউট</button>
+  </header>
+  <div class="row">
+    <button id="sync"></button>
+    <div class="themes">
+      <button data-t="lavender" style="background:#5b4bb7" aria-label="ল্যাভেন্ডার থিম"></button>
+      <button data-t="sky" style="background:#1f6699" aria-label="আকাশি থিম"></button>
+      <button data-t="peach" style="background:#a8456a" aria-label="পিচ থিম"></button>
+    </div>
+  </div>
+
+  <section aria-live="polite">
+    <span class="muted">মোট জমা</span>
+    <strong id="total">৳০</strong>
+    <div class="bar"><i id="fill"></i></div>
+    <p class="muted" id="stats"></p>
+  </section>
+
+  <form id="add" class="row">
+    <input id="amount" inputmode="numeric" placeholder="টাকার অঙ্ক লিখুন, যেমন ৫০০" aria-label="টাকার অঙ্ক">
+    <button id="addBtn" class="primary" disabled>জমা দিন</button>
+  </form>
+  <p class="muted" id="preview" aria-live="polite"></p>
+
+  <section class="row">
+    <button id="todayBtn" class="primary"></button>
+    <button id="lucky">🎲 যেকোনো একটা দিন</button>
+  </section>
+
+  <section id="cal">
+    <div class="row">
+      <button id="prev" aria-label="আগের মাস">‹</button>
+      <h2 id="title"></h2>
+      <button id="next" aria-label="পরের মাস">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="muted" id="monthSum"></p>
+  </section>
+
+  <section>
+    <h2>বছরের অগ্রগতি</h2>
+    <div id="months"></div>
+  </section>
+</main>
+<div id="toast" class="row" role="status"><span id="msg"></span><button id="undo">ফিরিয়ে নিন</button></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const ALL = 66795; // 1 + 2 + ... + 365
+const MONTHS = "জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর".split(" ");
+const bn = n => Number(n).toLocaleString("bn-BD");
+const dayNo = (m, d) => (Date.UTC(2027, m, d) - Date.UTC(2027, 0, 1)) / 864e5 + 1;
+const length = m => new Date(2027, m + 1, 0).getDate();
+const load = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let session = load("session", null);
+let saved = new Set(), pending = {}, plan = [];
+let now = new Date();
+let today = now.getFullYear() === 2027 ? dayNo(now.getMonth(), now.getDate()) : 0;
+let month = today ? now.getMonth() : 0;
+let shown = 0, last, timer, busy = false;
+
+function drawMonth(anim) {
+  const grid = $("grid");
+  grid.innerHTML = "রবি সোম মঙ্গল বুধ বৃহ শুক্র শনি".split(" ").map(w => `<span class="muted">${w}</span>`).join("")
+    + "<span></span>".repeat(new Date(2027, month, 1).getDay());
+  for (let d = 1; d <= length(month); d++) {
+    const n = dayNo(month, d), b = document.createElement("button");
+    b.dataset.day = n;
+    b.innerHTML = `<b>${bn(d)}</b><small>৳${bn(n)}</small>`;
+    b.onclick = () => toggle(n);
+    grid.append(b);
+  }
+  $("title").textContent = MONTHS[month] + " ২০২৭";
+  $("prev").disabled = month === 0;
+  $("next").disabled = month === 11;
+  if (anim) { grid.className = "grid"; void grid.offsetWidth; grid.classList.add(anim); }
+  update();
+}
+
+function countUp(to) {
+  const from = shown, start = performance.now();
+  shown = to;
+  const step = t => {
+    if (shown !== to) return;
+    const p = Math.min(1, Math.max(0, (t - start) / 500));
+    $("total").textContent = "৳" + bn(Math.round(from + (to - from) * p));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function update() {
+  const total = [...saved].reduce((a, b) => a + b, 0);
+  let run = 0, best = 0;
+  for (let n = 1; n <= 365; n++) { run = saved.has(n) ? run + 1 : 0; best = Math.max(best, run); }
+  countUp(total);
+  $("fill").style.width = total / ALL * 100 + "%";
+  $("stats").textContent = `বাকি ৳${bn(ALL - total)}। ${bn(saved.size)}/৩৬৫ দিন জমা। সবচেয়ে লম্বা টানা ${bn(best)} দিন।`;
+
+  document.querySelectorAll("[data-day]").forEach(b => {
+    const n = +b.dataset.day;
+    b.classList.toggle("saved", saved.has(n));
+    b.classList.toggle("today", n === today);
+    b.setAttribute("aria-pressed", saved.has(n));
+  });
+
+  let monthTotal = 0;
+  $("months").innerHTML = "";
+  MONTHS.forEach((name, m) => {
+    let count = 0;
+    for (let d = 1; d <= length(m); d++) {
+      const n = dayNo(m, d);
+      if (saved.has(n)) { count++; if (m === month) monthTotal += n; }
+    }
+    const b = document.createElement("button");
+    b.innerHTML = `<i style="height:${count / length(m) * 60}px"></i>${bn(m + 1)}`;
+    b.setAttribute("aria-label", `${name}: ${bn(count)} দিন জমা`);
+    b.onclick = () => { month = m; drawMonth("next"); $("cal").scrollIntoView({ behavior: "smooth" }); };
+    $("months").append(b);
+  });
+  $("monthSum").textContent = `এই মাসে জমা ৳${bn(monthTotal)}`;
+
+  const days = Math.ceil((new Date(2027, 0, 1) - new Date()) / 864e5);
+  $("todayBtn").disabled = !today || saved.has(today);
+  $("todayBtn").textContent = today ? (saved.has(today) ? "আজকের জমা হয়েছে ✓" : `আজ ৳${bn(today)} জমা দিন`)
+    : days > 0 ? `${bn(days)} দিন পরে শুরু` : "২০২৭ শেষ";
+  $("lucky").disabled = saved.size === 365;
+}
+
+function toast(text, canUndo) {
+  $("msg").textContent = text;
+  $("undo").hidden = !canUndo;
+  $("toast").classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => $("toast").classList.remove("show"), 4000);
+}
+
+function confetti() {
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.cssText = `left:${Math.random() * 100}vw;background:${["#e0a526","#2f6b4f","#e4572e","#4a90d9"][i % 4]};animation-delay:${Math.random() * .5}s`;
+    document.body.append(c);
+    setTimeout(() => c.remove(), 2700);
+  }
+}
+
+// Pick unsaved days (earliest first) that add up to the amount, or as close below it as possible.
+function pick(amount) {
+  const from = new Int16Array(amount + 1);
+  for (let n = 1; n <= Math.min(365, amount) && !from[amount]; n++) {
+    if (saved.has(n)) continue;
+    for (let s = amount; s >= n; s--)
+      if (!from[s] && (s === n || from[s - n])) from[s] = n;
+  }
+  let s = amount;
+  while (s && !from[s]) s--;
+  const days = [];
+  for (; s; s -= from[s]) days.push(from[s]);
+  return days.reverse();
+}
+
+function preview() {
+  const text = $("amount").value.replace(/[০-৯]/g, c => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[,৳\s]/g, "");
+  const amount = /^\d+$/.test(text) ? +text : 0;
+  plan = amount ? pick(Math.min(amount, ALL)) : [];
+  const sum = plan.reduce((a, b) => a + b, 0);
+  $("addBtn").disabled = !plan.length;
+  $("preview").textContent = !$("amount").value ? ""
+    : !amount ? "শুধু পূর্ণ সংখ্যা লিখুন।"
+    : !plan.length ? "এই অঙ্কে মেলে এমন কোনো খালি দিন নেই।"
+    : `৳${bn(sum)} → ${bn(plan.length)}টি দিন: ${plan.slice(0, 12).map(bn).join(", ")}${plan.length > 12 ? "…" : ""} নম্বর।`
+      + (sum < amount ? ` বাকি ৳${bn(amount - sum)} কোনো দিনে মিলছে না।` : "");
+}
+
+function apply(days, on) {
+  const before = saved.size;
+  for (const n of days) { on ? saved.add(n) : saved.delete(n); pending[n] = on; }
+  last = { days, on };
+  keep();
+  update();
+  for (const n of days) document.querySelector(`[data-day="${n}"]`)?.classList.add("pop");
+  navigator.vibrate?.(20);
+  const sum = days.reduce((a, b) => a + b, 0);
+  const goal = on && [7, 30, 100, 182, 365].some(g => before < g && saved.size >= g);
+  if (goal) confetti();
+  toast(`৳${bn(sum)} ${on ? "জমা" : "বাতিল"} হলো` + (goal ? " 🎉" : ""), true);
+  preview();
+  sync();
+}
+
+function toggle(n) {
+  document.querySelector(`[data-day="${n}"]`)?.classList.remove("pop");
+  void document.body.offsetWidth;
+  apply([n], !saved.has(n));
+}
+
+function keep() {
+  store("days:" + session.user, [...saved]);
+  store("pending:" + session.user, pending);
+}
+
+async function api(body) {
+  const res = await fetch("/api/sheet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error();
+  return res.json();
+}
+
+async function sync() {
+  if (!session || busy) return;
+  busy = true;
+  $("sync").textContent = "সেভ হচ্ছে…";
+  const who = session, changes = { ...pending };
+  let label = "সেভ আছে ✓", again = false;
+  try {
+    const data = await api({ action: "sync", token: who.token, changes });
+    if (session !== who) again = true;
+    else if (data.error === "auth") signOut("আবার সাইন ইন করুন।");
+    else if (!Array.isArray(data.days)) throw new Error();
+    else {
+      for (const k in changes) if (pending[k] === changes[k]) delete pending[k];
+      saved = new Set(data.days);
+      for (const k in pending) pending[k] ? saved.add(+k) : saved.delete(+k);
+      keep();
+      update();
+      preview();
+      again = Object.keys(pending).length > 0;
+    }
+  } catch { label = "সেভ হয়নি, আবার চেষ্টা করুন"; }
+  busy = false;
+  $("sync").textContent = label;
+  if (again) sync();
+}
+
+function start() {
+  $("landing").hidden = !!session;
+  scrollTo({ top: 0, behavior: "instant" });
+  document.querySelector("main").hidden = !session;
+  if (!session) return;
+  saved = new Set(load("days:" + session.user, []));
+  pending = load("pending:" + session.user, {});
+  shown = 0;
+  $("amount").value = "";
+  preview();
+  $("logout").textContent = `সাইন আউট (${session.user})`;
+  drawMonth();
+  sync();
+}
+
+function signOut(message = "") {
+  session = null;
+  store("session", null);
+  $("toast").classList.remove("show");
+  $("authMsg").textContent = message;
+  start();
+  if (message) $("auth").scrollIntoView();
+}
+
+function go(step) {
+  const m = month + step;
+  if (m < 0 || m > 11) return;
+  month = m;
+  drawMonth(step > 0 ? "next" : "prev");
+}
+
+$("prev").onclick = () => go(-1);
+$("next").onclick = () => go(1);
+let x, y;
+$("grid").ontouchstart = e => { x = e.touches[0].clientX; y = e.touches[0].clientY; };
+$("grid").ontouchend = e => {
+  const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+};
+$("todayBtn").onclick = () => { month = now.getMonth(); drawMonth(); toggle(today); };
+$("lucky").onclick = () => {
+  const left = [...Array(365)].map((_, i) => i + 1).filter(n => !saved.has(n));
+  const n = left[Math.floor(Math.random() * left.length)];
+  month = new Date(2027, 0, n).getMonth();
+  drawMonth("next"); toggle(n);
+};
+$("undo").onclick = () => apply(last.days, !last.on);
+$("sync").onclick = () => sync();
+$("logout").onclick = () => signOut();
+$("amount").oninput = preview;
+$("add").onsubmit = e => {
+  e.preventDefault();
+  if (!plan.length) return;
+  const days = plan;
+  $("amount").value = "";
+  apply(days, true);
+};
+$("auth").onsubmit = async e => {
+  e.preventDefault();
+  const buttons = $("auth").querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+  $("authMsg").textContent = "অপেক্ষা করুন…";
+  try {
+    const data = await api({ action: e.submitter?.value || "login", user: $("user").value.trim().toLowerCase(), pass: $("pass").value });
+    if (data.token) {
+      session = { user: data.user, token: data.token };
+      store("session", session);
+      $("auth").reset();
+      $("authMsg").textContent = "";
+      start();
+    } else $("authMsg").textContent = ({ taken: "এই ইউজারনেম আগে থেকেই আছে।", wrong: "ইউজারনেম বা পাসওয়ার্ড ভুল।", wait: "অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।" })[data.error] || "কাজ হয়নি। আবার চেষ্টা করুন।";
+  } catch { $("authMsg").textContent = "সার্ভারে যাওয়া যাচ্ছে না। ইন্টারনেট দেখুন।"; }
+  buttons.forEach(b => b.disabled = false);
+};
+const theme = t => { document.documentElement.dataset.theme = t; store("theme", t); };
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => theme(b.dataset.t));
+theme(load("theme", "lavender"));
+const menu = open => { $("links").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); };
+$("menu").onclick = () => menu(!$("links").classList.contains("open"));
+$("links").onclick = () => menu(false);
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { $("auth").scrollIntoView(); $("user").focus({ preventScroll: true }); });
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const seen = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("seen")), { threshold: .2 });
+  document.querySelectorAll(".story").forEach(a => seen.observe(a));
+}
+addEventListener("online", sync);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  now = new Date();
+  today = now.getFullYear() === 2027 ? dayNo(now.getMonth(), now.getDate()) : 0;
+  if (session) { update(); sync(); }
+});
+start();
+</script>
+</body>
+</html>
