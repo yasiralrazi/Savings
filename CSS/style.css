@@ -1,0 +1,153 @@
+/* রং বদলাতে :root বদলান */
+:root{color-scheme:light;--bg:#f2f6ff;--alt:#fafcff;--card:#fff;--ink:#17284a;--muted:#566789;--line:#d7e1f5;--main:#2457d6;--soft:#e3ecff;--on:#fff;--gold:#e0a93b;--goldsoft:#fdf1d6;--foot:#12285f}
+:root[data-theme=green]{--bg:#f3f8f4;--alt:#fbfdf9;--line:#d6e6db;--main:#23805a;--soft:#e0f1e7;--foot:#174b37}
+:root[data-theme=plum]{--bg:#fcf5f9;--alt:#fffafd;--line:#efdae6;--main:#8d3f6b;--soft:#f6e3ee;--foot:#4c1f39}
+:root[data-theme=sunset]{--bg:#fff6f0;--alt:#fffbf8;--line:#f4ddce;--main:#b54a17;--soft:#ffe6d6;--foot:#5c2409}
+:root[data-theme=teal]{--bg:#eff9f9;--alt:#f9fefe;--line:#cfe8e8;--main:#0b7480;--soft:#d8f1f2;--foot:#08383f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101c17;--alt:#14241d;--card:#192b23;--ink:#e6f2ec;--muted:#a3bcb0;--line:#2d463a;--main:#6fcf9f;--soft:#23402f;--on:#0d1a14;--goldsoft:#4a3a14}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Hind Siliguri",sans-serif}
+h1,h2,.logo,#total{font-family:"Noto Serif Bengali",serif;line-height:1.4}
+h1,h2{color:var(--main)}h2{font-size:20px}
+a{color:var(--main);text-decoration:none}
+ul{padding-left:20px}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.btn,.primary{display:inline-block;background:var(--main);border:1.5px solid var(--main);color:var(--on);border-radius:10px;padding:8px 20px;font-weight:600;text-align:center}
+.btn.line{background:none;color:var(--main)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#3d2a00}
+.muted{color:var(--muted);font-size:14px}
+.in{max-width:1100px;margin:auto;padding:0 18px}
+.site{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.site .in{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.logo i{width:36px;height:36px;border-radius:50%;background:var(--goldsoft);color:var(--gold);display:grid;place-items:center}
+#links{display:flex;gap:6px;align-items:center}
+#links a:not(.btn){color:var(--ink);padding:6px 10px}
+#menu{display:none}
+@media(max-width:800px){#menu{display:block}#links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 18px;flex-direction:column;align-items:stretch}#links.open{display:flex}}
+.hero{background:linear-gradient(135deg,var(--soft),var(--alt) 60%,var(--goldsoft));padding:48px 0}
+.hero .in{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(28px,6vw,44px)}
+.tag{font-size:20px;font-weight:600;margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero svg{width:100%;max-width:280px;margin:auto}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr;text-align:center}.btns{justify-content:center}}
+.land{max-width:900px;margin:auto;padding:0 18px}
+.title{text-align:center;font-size:28px;margin:52px 0 18px}
+.title::after{content:"";display:block;width:56px;height:4px;margin:6px auto 0;border-radius:4px;background:var(--gold)}
+#goal p,#story+p{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cards div,.time div,.story,.tips,details,.box,.card,.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cards div{text-align:center}
+.cards div>i{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--soft);color:var(--main);display:grid;place-items:center;font-size:22px;font-style:normal}
+.time{display:flex;gap:10px;overflow-x:auto;text-align:center}
+.time div{flex:1 0 130px;border-top:4px solid var(--gold)}.time b{display:block;color:var(--main)}
+.story{margin-top:14px;border-left:4px solid var(--main)}
+.story strong{display:inline-block;margin-top:8px;padding:2px 16px;border-radius:20px;background:var(--goldsoft)}
+.tips{padding-left:36px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+footer{margin-top:56px;padding:28px 18px;text-align:center;background:var(--foot);color:#fff}
+.auth{max-width:440px;margin:32px auto 0;padding:0 16px}.auth.wide{max-width:680px}
+.card{padding:28px 22px}
+form#auth{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.auth:not(.wide) label,.full{grid-column:1/-1}
+@media(max-width:560px){form#auth label{grid-column:1/-1}}
+label{font-size:14px;font-weight:600}
+label input{display:block;width:100%;margin-top:4px}
+.pw{display:flex;gap:6px;align-items:end}
+#authMsg{color:#d0453f;font-size:14px}
+.foot{text-align:center;margin-top:16px}
+.dash{max-width:760px;margin:auto;padding:20px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+section,#sync{margin-top:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:sticky;top:64px;z-index:2;background:var(--bg);padding:8px 0;margin-top:8px}
+.tabs button{display:flex;flex-direction:column;align-items:center;font-size:13px;padding:6px 2px}
+.tabs [aria-current],.themes [aria-pressed=true]{background:var(--main);color:var(--on)}
+#total{display:block;font-size:42px}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats div{display:flex;flex-direction:column}.stats i{color:var(--main)}.stats b{font-size:20px;overflow-wrap:anywhere}
+#add input{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
+.grid button{padding:2px 0;min-height:54px;line-height:1.3}
+.grid small{display:block;font-size:10px}
+.grid .saved{background:var(--goldsoft);border-color:var(--gold)}
+.grid .saved b::after{content:" \f00c";font:900 10px "Font Awesome 6 Free"}
+.grid .today{border:3px solid var(--main)}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.15)}}
+#months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#months button{padding:0;border:0;background:none;height:90px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px}
+#months i{display:block;background:var(--main);border-radius:4px;min-height:3px}
+.who{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;background:var(--soft) center/cover;display:grid;place-items:center;font-size:28px}
+.upload{cursor:pointer;color:var(--main)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}dt{color:var(--muted)}dd{overflow-wrap:anywhere}
+.fields{display:grid;gap:10px}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;visibility:hidden;z-index:6}
+#toast.show{visibility:visible}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 2s ease-in forwards;z-index:7}
+@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+
+/* অ্যানিমেশন */
+body,.card,.box,.site{transition:background-color .4s,color .4s}
+main{animation:rise .5s both}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+#links a:not(.btn){background:linear-gradient(var(--main),var(--main)) 50% 100%/0 3px no-repeat;transition:background-size .3s,color .3s}
+#links a:not(.btn):hover,#links a:not(.btn):focus-visible{background-size:80% 3px;color:var(--main)}
+#links.open{animation:drop .3s both}#links.open a{animation:rise .35s both}
+#links.open a:nth-child(2){animation-delay:.05s}#links.open a:nth-child(3){animation-delay:.1s}#links.open a:nth-child(4){animation-delay:.15s}
+@keyframes drop{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.logo i{animation:flip 4s ease-in-out infinite}
+@keyframes flip{0%,75%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.btn,.primary{position:relative;overflow:hidden}
+button,.btn{transition:translate .2s,scale .15s,box-shadow .2s}
+button:not(:disabled):hover,.btn:hover{translate:0 -2px;box-shadow:0 8px 18px color-mix(in srgb,var(--main) 25%,transparent)}
+button:not(:disabled):active,.btn:active{scale:.94}
+.btn::before,.primary:not(:disabled)::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff6 50%,transparent 65%);translate:-100% 0;animation:shine 3.2s infinite}
+@keyframes shine{40%,100%{translate:100% 0}}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8;pointer-events:none;animation:ripple .6s forwards}
+@keyframes ripple{to{scale:14;opacity:0}}
+[data-panel]:not([hidden]){animation:slide .4s both}
+@keyframes slide{from{opacity:0;translate:28px 0}}
+.tabs [aria-current] i{animation:hop .5s}
+@keyframes hop{50%{translate:0 -7px}}
+.stats div{animation:rise .5s both;transition:translate .2s}.stats div:hover{translate:0 -4px}
+.bar i{background:linear-gradient(90deg,var(--gold),#ffe08a,var(--gold));background-size:200% 100%;animation:flow 2s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+#months i{transform-origin:bottom;animation:grow .6s both}@keyframes grow{from{transform:scaleY(0)}}
+.grid .today{animation:glow 1.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--main) 30%,transparent)}}
+#toast{display:flex;translate:0 160%;transition:translate .45s cubic-bezier(.3,1.6,.5,1),visibility .45s}
+#toast.show{translate:0}
+dialog{margin:auto;border:0;border-radius:22px;padding:28px 34px;text-align:center;background:var(--card);color:var(--ink)}
+dialog[open]{animation:popup .45s cubic-bezier(.3,1.7,.5,1)}
+dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}
+dialog>i{font-size:54px;color:var(--main);animation:popup .7s .15s both}
+@keyframes popup{from{opacity:0;scale:.4}}
+.hero{position:relative;overflow:hidden;background-size:200% 200%;animation:sky 10s ease infinite alternate}
+@keyframes sky{to{background-position:100% 100%}}
+.hero .in{position:relative}
+.hero svg{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.coin{animation:coin 2.4s ease-in infinite}.coin+.coin{animation-delay:1.2s}
+@keyframes coin{from{translate:0 -12px;opacity:0}25%{opacity:1}80%,to{translate:0 105px;opacity:0}}
+.sky{position:absolute;top:-40px;font-style:normal;width:28px;height:28px;border-radius:50%;background:#ffd45c;color:#7a5200;display:grid;place-items:center;opacity:.6;animation:rain 7s linear infinite}
+@keyframes rain{to{transform:translateY(640px) rotateY(1080deg)}}
+.count{display:flex;gap:8px;margin-top:14px}
+@media(max-width:700px){.count{justify-content:center}}
+.count span{min-width:64px;padding:6px;border-radius:12px;background:var(--card);text-align:center;font-size:12px}
+.count b{display:block;font-size:22px;color:var(--main)}
+.count b.tick{animation:tick .4s}@keyframes tick{from{opacity:0;translate:0 -10px}}
+.time div{position:relative;padding-top:30px;animation:rise .6s both}
+.time div::before{content:"";position:absolute;top:8px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--main);animation:pulse 2.5s infinite}
+.time div:nth-child(2),.time div:nth-child(2)::before{animation-delay:.5s}.time div:nth-child(3),.time div:nth-child(3)::before{animation-delay:1s}.time div:nth-child(4),.time div:nth-child(4)::before{animation-delay:1.5s}.time div:nth-child(5),.time div:nth-child(5)::before{animation-delay:2s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--main)}60%,100%{box-shadow:0 0 0 12px transparent}}
+.reveal{opacity:0;translate:0 30px;transition:opacity .6s,translate .6s}.reveal.seen{opacity:1;translate:0}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:0}.sky{display:none}}
