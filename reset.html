@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লগইন - Savings 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="logo" href="index.html"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Savings 2027</a>
+<button id="menu" aria-label="মেনু" aria-expanded="false">☰</button>
+<nav id="links"><a href="index.html">হোম</a><a href="login.html">লগইন</a><a class="btn" href="signup.html">সাইন আপ</a></nav>
+</div></header>
+<main class="auth"><div class="card">
+<h1>পাসওয়ার্ড রিসেট</h1><p class="muted">ইমেইলে পাওয়া কোড দিয়ে নতুন পাসওয়ার্ড দিন।</p>
+<form id="reset" class="fields">
+<label>ইমেইল <input id="email" type="email" autocomplete="username" required></label>
+<button type="button" class="btn line" id="send">কোড পাঠান</button>
+<label>৬ সংখ্যার কোড <input id="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+<label>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর) <span class="pw"><input id="pass" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-eye="pass" aria-label="পাসওয়ার্ড দেখুন"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></span></label>
+<p id="authMsg" role="alert"></p>
+<button class="btn">পাসওয়ার্ড বদলান</button>
+</form><p class="muted foot"><a href="login.html">লগইনে ফিরুন</a></p></div></main>
+<footer><b>Savings 2027</b><p>ছোট সঞ্চয়, বড় ভরসা।</p></footer>
+<script src="JS/config.js"></script>
+<script src="JS/common.js"></script>
+<script src="JS/reset.js"></script>
+</body>
+</html>

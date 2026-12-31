@@ -18,15 +18,13 @@
 <main class="dash" hidden>
   <header class="row"><h1>আমার ড্যাশবোর্ড</h1></header>
   <button id="sync"></button>
-  <div class="tabs"><button data-tab="home"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>ড্যাশবোর্ড</span></button><button data-tab="calp"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>ক্যালেন্ডার</span></button><button data-tab="prof"><i class="fa-solid fa-user" aria-hidden="true"></i><span>প্রোফাইল</span></button><button data-tab="set"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>থিম</span></button></div>
+  <div class="tabs"><button data-tab="home"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>ড্যাশবোর্ড</span></button><button data-tab="calp"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>ক্যালেন্ডার</span></button><button data-tab="prof"><i class="fa-solid fa-user" aria-hidden="true"></i><span>প্রোফাইল</span></button></div>
 
   <div data-panel="home">
     <section class="box who"><span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div><h2 id="pname"></h2><p class="muted" id="pmail"></p></div></section>
     <section class="box total-card" aria-live="polite">
       <span class="muted">মোট জমা</span><strong id="total">৳০</strong><p class="muted" id="stats"></p><p class="muted" id="nextGoal"></p>
     </section>
-    <button id="todayHome" class="primary" style="width:100%; margin-top:14px"></button>
-    <section class="stats"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="muted"><span id="monthName">মাসের জমা</span></span><b id="sMonth">-</b></div><div><i class="fa-solid fa-fire" aria-hidden="true"></i><span class="muted">টানা সেরা</span><b id="sStreak">-</b></div><div><i class="fa-solid fa-percent" aria-hidden="true"></i><span class="muted">বছরের অগ্রগতি</span><b id="sPct">-</b></div><div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span class="muted">আমার লক্ষ্য</span><b id="sGoal">-</b></div></section>
     <section class="box">
       <form id="add" class="row">
         <input id="amount" inputmode="numeric" placeholder="টাকার অঙ্ক লিখুন, যেমন ৫০০" aria-label="টাকার অঙ্ক">
@@ -34,6 +32,8 @@
       </form>
       <p class="muted" id="preview" aria-live="polite"></p>
     </section>
+    <button id="todayHome" class="primary" style="width:100%; margin-top:14px"></button>
+    <section class="stats"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="muted"><span id="monthName">মাসের জমা</span></span><b id="sMonth">-</b></div><div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span class="muted">আমার লক্ষ্য</span><b id="sGoal">-</b></div></section>
     <section class="box"><h2>বছরের অগ্রগতি</h2><div id="months"></div></section>
   </div>
 
@@ -48,20 +48,18 @@
   <div data-panel="prof">
     <section class="box who"><span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><label class="upload"><i class="fa-solid fa-camera" aria-hidden="true"></i> ছবি বদলান<input id="photo" type="file" accept="image/*" hidden></label></section>
     <section class="box"><h2>আমার তথ্য</h2><dl id="info"></dl></section>
+    <section class="box"><h2>থিম বেছে নিন</h2><div class="themes"><button data-t="blue"><i class="fa-solid fa-circle" style="color:#2457d6"></i> নীল</button><button data-t="green"><i class="fa-solid fa-circle" style="color:#23805a"></i> সবুজ</button><button data-t="plum"><i class="fa-solid fa-circle" style="color:#8d3f6b"></i> বেগুনি-লাল</button><button data-t="sunset"><i class="fa-solid fa-circle" style="color:#b54a17"></i> সূর্যাস্ত</button><button data-t="teal"><i class="fa-solid fa-circle" style="color:#0b7480"></i> ফিরোজা</button><button data-t="dark"><i class="fa-solid fa-circle" style="color:#101c17"></i> ডার্ক</button></div></section>
     <form id="pform" class="box fields"><h2>তথ্য যোগ বা পরিবর্তন</h2>
       <label>নাম<input name="name" type="text" ></label><label>ফোন<input name="phone" type="tel" readonly ></label><label>সঞ্চয়ের উদ্দেশ্য<input name="purpose" type="text" ></label><label>লক্ষ্যের অঙ্ক (৳)<input name="goal" type="number" min="1"></label>
       <details>
         <summary>আরও তথ্য (ঐচ্ছিক)</summary>
-        <div class="fields"><label>জন্ম তারিখ<input name="dob" type="date" ></label><label>পেশা<input name="job" type="text" ></label><label>ঠিকানা<input name="address" type="text" ></label><label>রক্তের গ্রুপ<input name="blood" type="text" ></label><label>জরুরি যোগাযোগ<input name="emergency" type="text" ></label></div>
+        <div class="fields"><label>পেশা<input name="job" type="text" ></label></div>
       </details>
       <button class="primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> তথ্য সেভ করুন</button>
-      <p class="muted">তথ্য আপনার অ্যাকাউন্টে সেভ হয়। ছবি শুধু এই ডিভাইসে থাকে। ফোন নম্বর বদলানো যায় না।</p>
+      <p class="muted">তথ্য আপনার অ্যাকাউন্টে সেভ হয়। ছবি সাইট পরিচালকের Google Drive-এ রাখা হয়। ফোন নম্বর বদলানো যায় না।</p>
     </form>
   </div>
 
-  <div data-panel="set">
-    <section class="box"><h2>থিম বেছে নিন</h2><div class="themes"><button data-t="blue"><i class="fa-solid fa-circle" style="color:#2457d6"></i> নীল</button><button data-t="green"><i class="fa-solid fa-circle" style="color:#23805a"></i> সবুজ</button><button data-t="plum"><i class="fa-solid fa-circle" style="color:#8d3f6b"></i> বেগুনি-লাল</button><button data-t="sunset"><i class="fa-solid fa-circle" style="color:#b54a17"></i> সূর্যাস্ত</button><button data-t="teal"><i class="fa-solid fa-circle" style="color:#0b7480"></i> ফিরোজা</button><button data-t="dark"><i class="fa-solid fa-circle" style="color:#101c17"></i> ডার্ক</button></div></section>
-  </div>
 </main>
 <dialog id="ask">
   <h2 id="askTitle"></h2>
@@ -71,7 +69,6 @@
     <button id="askYes" class="primary">হ্যাঁ</button>
   </div>
 </dialog>
-<dialog id="done"><i class="fa-solid fa-circle-check"></i><h2>জমা সফল</h2><p id="doneText"></p><form method="dialog"><button class="primary">ঠিক আছে</button></form></dialog>
 <div id="toast" class="row" role="status"><span id="msg"></span><button id="undo">ফিরিয়ে নিন</button></div>
 
 
