@@ -14,7 +14,7 @@ function place(target, position, html) {
 
 const totalCard = document.querySelector(".total-card");
 place(totalCard, "afterbegin", '<div id="ring"><b id="ringText"></b></div>');
-place(totalCard, "afterend",
+place($("add").parentElement, "afterend",
   '<section class="box empty-state" id="emptyState"><h2>যাত্রা শুরু করুন</h2><p>প্রথম দিনের জমা মাত্র ৳১।</p><button class="primary" id="firstDay">প্রথম ৳১ জমান</button></section>');
 place(document.querySelector(".stats"), "afterend",
   '<section class="box"><h2>লক্ষ্যের অগ্রগতি</h2><div class="goal-bar"><i id="goalFill"></i></div><p class="muted" id="goalText"></p></section>' +

@@ -1,10 +1,13 @@
 const digits = v => v.replace(/[০-৯]/g, c => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[\s-]/g, "");
 const ERRORS = { taken: "এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।", wrong: "ইমেইল বা পাসওয়ার্ড ভুল।", input: "দেওয়া তথ্য ঠিক নেই।", wait: "অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।" };
-const say = t => $("authMsg").textContent = t;
+const say = (t, ok) => { $("authMsg").textContent = t; $("authMsg").classList.toggle("ok", !!ok); };
 if (location.hash === "#again") say("আবার লগইন করুন।");
 document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => {
   const i = $(b.dataset.eye);
-  i.type = i.type === "password" ? "text" : "password";
+  const show = i.type === "password";
+  i.type = show ? "text" : "password";
+  b.innerHTML = `<i class="fa-solid fa-eye${show ? "-slash" : ""}" aria-hidden="true"></i>`;
+  b.setAttribute("aria-label", show ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখুন");
 });
 $("auth").onsubmit = async e => {
   e.preventDefault();
@@ -35,7 +38,7 @@ if ($("pass2")) {
     if ($("pass2").value === "") {
       say("");
     } else if ($("pass").value === $("pass2").value) {
-      say("✓ পাসওয়ার্ড মিলেছে");
+      say("✓ পাসওয়ার্ড মিলেছে", true);
     } else {
       say("পাসওয়ার্ড এখনও মেলেনি");
     }

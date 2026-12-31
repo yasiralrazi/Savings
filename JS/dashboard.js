@@ -13,6 +13,7 @@ let shown = 0, last, timer, busy = false;
 
 const profile = () => load("profile:" + session.user, {});
 function tab(name) {
+  document.querySelector(".tabs").style.setProperty("--i", ["home", "calp", "prof"].indexOf(name));
   document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== name);
   document.querySelectorAll("[data-tab]").forEach(b => b.dataset.tab === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
@@ -37,7 +38,11 @@ function saveProfile(changes) {
   try { localStorage.setItem("profile:" + session.user, JSON.stringify({ ...profile(), ...changes })); }
   catch { toast("সেভ হয়নি, ডিভাইসে জায়গা নেই", false); return; }
   drawProfile(); update();
-  if (changes.photo) return toast("ছবি এই ডিভাইসে সেভ হলো", false);
+  if (changes.photo) {
+    store("newphoto:" + session.user, true);
+    syncPhoto().then(ok => toast(ok ? "ছবি সেভ হলো" : "ছবি অনলাইনে যায়নি, পরে আবার চেষ্টা হবে", false));
+    return;
+  }
   store("unsent:" + session.user, true);
   syncProfile().then(ok => toast(ok ? "প্রোফাইল সেভ হলো" : "অনলাইনে সেভ হয়নি, পরে আবার চেষ্টা হবে", false));
 }
@@ -63,6 +68,29 @@ async function syncProfile() {
     if (onlyHere && !unsent && !(await send()).profile) return false;
     store(key, false);
     drawProfile(); update();
+    return true;
+  } catch { return false; }
+}
+
+// নতুন ছবি থাকলে Drive-এ পাঠায়, না হলে Drive থেকে আনে
+async function syncPhoto() {
+  const who = session;
+  if (!who) return false;
+  const key = "newphoto:" + who.user;
+  const send = () => api({ action: "photo", token: who.token, photo: profile().photo });
+  try {
+    if (load(key, false)) {
+      const sent = profile().photo;
+      if (!(await send()).ok || session !== who) return false;
+      if (profile().photo === sent) store(key, false);
+      return true;
+    }
+    const data = await api({ action: "photo", token: who.token });
+    if (session !== who || load(key, false) || data.error) return false;
+    if (data.photo) {
+      store("profile:" + who.user, { ...profile(), photo: data.photo });
+      drawProfile();
+    } else if (profile().photo) return !!(await send()).ok;
     return true;
   } catch { return false; }
 }
@@ -137,8 +165,6 @@ function update() {
     : "পুরো বছর সম্পূর্ণ!";
   const goal = +profile().goal || 0;
   num($("sMonth"), monthTotal, "৳");
-  num($("sStreak"), best, "", " দিন");
-  num($("sPct"), Math.round(total / ALL * 100), "", "%");
   $("sGoal").textContent = goal ? `৳${bn(goal)} (${bn(Math.min(100, Math.round(total / goal * 100)))}%)` : "ঠিক করা হয়নি";
 
   const days = Math.ceil((new Date(2027, 0, 1) - new Date()) / 864e5);
@@ -181,7 +207,7 @@ function preview() {
   const amount = /^\d+$/.test(text) ? +text : 0;
   plan = amount ? pick(Math.min(amount, ALL)) : [];
   const sum = plan.reduce((a, b) => a + b, 0);
-  $("addBtn").disabled = !plan.length;
+  $("addBtn").disabled = !plan.length || notStarted();
   $("preview").textContent = !$("amount").value ? ""
     : !amount ? "শুধু পূর্ণ সংখ্যা লিখুন।"
     : !plan.length ? "এই অঙ্কে মেলে এমন কোনো খালি দিন নেই।"
@@ -189,7 +215,9 @@ function preview() {
       + (sum < amount ? ` বাকি ৳${bn(amount - sum)} কোনো দিনে মিলছে না।` : "");
 }
 
+const notStarted = () => new Date() < new Date(2027, 0, 1);
 function apply(days, on) {
+  if (on && notStarted()) return toast("১ জানুয়ারি থেকে জমা শুরু হবে", false);
   const before = saved.size;
   for (const n of days) { on ? saved.add(n) : saved.delete(n); pending[n] = on; }
   last = { days, on };
@@ -281,6 +309,7 @@ function start() {
   drawMonth();
   sync();
   syncProfile();
+  syncPhoto();
 }
 
 function signOut(expired) {
@@ -337,8 +366,6 @@ $("add").onsubmit = e => {
   const days = plan;
   $("amount").value = "";
   apply(days, true);
-  $("doneText").textContent = `৳${bn(days.reduce((a, b) => a + b, 0))} জমা হলো, ${bn(days.length)}টি দিনে।`;
-  $("done").showModal();
 };
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("pform").onsubmit = e => { e.preventDefault(); saveProfile(Object.fromEntries(new FormData(e.target))); };
@@ -353,11 +380,11 @@ $("photo").onchange = async e => {
   } catch { toast("এই ছবিটি খোলা যাচ্ছে না", false); }
   e.target.value = "";
 };
-addEventListener("online", () => { sync(); syncProfile(); });
+addEventListener("online", () => { sync(); syncProfile(); syncPhoto(); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   now = new Date();
   today = now.getFullYear() === 2027 ? dayNo(now.getMonth(), now.getDate()) : 0;
-  if (session) { update(); sync(); }
+  if (session) { update(); preview(); sync(); }
 });
 start();
