@@ -151,3 +151,122 @@ dialog>i{font-size:54px;color:var(--main);animation:popup .7s .15s both}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--main)}60%,100%{box-shadow:0 0 0 12px transparent}}
 .reveal{opacity:0;translate:0 30px;transition:opacity .6s,translate .6s}.reveal.seen{opacity:1;translate:0}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:0}.sky{display:none}}
+
+/* ========== UI আপডেট ========== */
+:root {
+  --edge: #8d9fc4;
+}
+:root[data-theme=green] { --edge: #86a894; }
+:root[data-theme=plum] { --edge: #b98fa8; }
+:root[data-theme=sunset] { --edge: #c99578; }
+:root[data-theme=teal] { --edge: #7fadb0; }
+:root[data-theme=dark] { --edge: #567563; --foot: #0a1410; }
+
+/* বাটন আর ইনপুটের বর্ডার স্পষ্ট */
+button, input {
+  border-color: var(--edge);
+}
+.box, .card, .stats div {
+  box-shadow: 0 6px 20px rgba(20, 40, 80, 0.07);
+}
+
+/* মোট জমার কার্ড সবচেয়ে চোখে পড়বে */
+.total-card {
+  background: var(--main);
+  border-color: var(--main);
+  color: var(--on);
+}
+.total-card .muted {
+  color: var(--on);
+}
+
+/* সেভের অবস্থা ছোট লেখা হিসেবে */
+#sync {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0;
+  margin-top: 0;
+}
+
+/* হোম পেজের বাকি বাটন হালকা */
+.btn.gold {
+  background: none;
+  border-color: transparent;
+  color: var(--main);
+}
+
+.grid small {
+  font-size: 12px;
+}
+
+/* অবিরাম অ্যানিমেশন বন্ধ */
+.btn::before, .primary:not(:disabled)::before, .sky {
+  display: none;
+}
+.logo i, .bar i, .hero, .hero svg, .time div, .time div::before {
+  animation: none;
+}
+
+/* মোবাইলে মাসের চার্ট দুই সারিতে */
+@media (max-width: 600px) {
+  #months {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+summary {
+  padding: 8px 0;
+}
+
+/* ========== প্রফেশনাল লুক ও হালকা অ্যানিমেশন ========== */
+.site {
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  backdrop-filter: blur(10px);
+}
+#total, .stats b {
+  font-variant-numeric: tabular-nums;
+}
+.total-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--main), color-mix(in srgb, var(--main) 70%, #000));
+}
+/* কার্ডের ওপর ধীরে ভেসে যাওয়া আলো */
+.total-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.12) 50%, transparent 60%);
+  translate: -100% 0;
+  animation: glide 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glide {
+  50%, 100% { translate: 100% 0; }
+}
+/* কার্ড একটার পর একটা আসবে */
+.stats div:nth-child(3) { animation-delay: 0.05s; }
+.stats div:nth-child(4) { animation-delay: 0.1s; }
+.stats div:nth-child(6) { animation-delay: 0.15s; }
+.stats div:nth-child(8) { animation-delay: 0.2s; }
+/* সেভের অবস্থার পাশে জীবন্ত বিন্দু */
+#sync::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--main);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .total-card::after, #sync::before {
+    animation: none;
+  }
+}
