@@ -1,5 +1,4 @@
 /* অগ্রগতি রিং */
-.total-card .bar { display: none; }
 #ring {
   float: right;
   width: 92px;
@@ -28,21 +27,37 @@
 .badge { padding: 4px 12px; border-radius: 20px; border: 1px dashed var(--edge); color: var(--muted); }
 .badge.done { border-style: solid; background: #ffe6a8; color: #4a3300; }
 
-/* মোবাইলে নিচের মেনু */
-@media (max-width: 600px) {
-  .dash .tabs {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: auto;
-    z-index: 30;
-    margin: 0;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-    background: var(--card);
-    border-top: 1px solid var(--edge);
-  }
+/* ---------- ট্যাবের অবস্থান ---------- */
+#pform[hidden] { display: none; }
+
+/* ডেস্কটপ: ট্যাব উপরের মেনুর ভেতরে */
+.tabs.in-nav {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+  gap: 6px;
+}
+.tabs.in-nav button { flex-direction: row; gap: 6px; padding: 8px 12px; }
+@media (min-width: 801px) {
+  #links a[href^="dashboard.html#"]:not(.tabs a) { display: none; }
+}
+
+/* ফোন: ট্যাব নিচে আটকানো */
+.tabs.bottom {
+  position: fixed;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 800px) {
   .dash { padding-bottom: 100px; }
+  .dash ~ footer { padding-bottom: 96px; }
   #toast { bottom: 90px; }
 }
-@media (max-width: 600px) { .dash ~ footer { padding-bottom: 96px; } }
