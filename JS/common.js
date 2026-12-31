@@ -9,10 +9,10 @@ async function api(body) {
 }
 const theme = t => {
   document.documentElement.dataset.theme = t;
-  store("theme2", t);
+  store("theme3", t);
   document.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
 };
-theme(load("theme2", "blue"));
+theme(load("theme3", "blue"));
 document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => theme(b.dataset.t));
 const menu = open => { $("links").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); };
 $("menu").onclick = () => menu(!$("links").classList.contains("open"));
@@ -75,4 +75,56 @@ if (hero) {
     setTimeout(tick, 1000);
   };
   tick();
+}
+
+// ---------- লগইন করা থাকলে মেনু বদলানো ----------
+const savedSession = load("session", null);
+
+// একটা নতুন লিংক বানিয়ে নির্দিষ্ট জায়গায় যোগ করে
+function addLink(parent, address, text, className) {
+  const link = document.createElement("a");
+  link.href = address;
+  link.textContent = text;
+  link.className = className;
+  parent.append(link);
+  return link;
+}
+
+if (savedSession) {
+  // "লগইন" আর "সাইন আপ" লিংক সরিয়ে দেওয়া
+  const oldLinks = document.querySelectorAll(
+    '#links a[href="login.html"], #links a[href="signup.html"], .btns a[href="login.html"], .btns a[href="signup.html"]'
+  );
+  oldLinks.forEach(function (link) {
+    link.remove();
+  });
+
+  addLink($("links"), "dashboard.html#home", "ড্যাশবোর্ড", "");
+  addLink($("links"), "dashboard.html#profile", "প্রোফাইল", "");
+
+  const signOutLink = addLink($("links"), "login.html", "সাইন আউট", "btn");
+  signOutLink.onclick = function () {
+    clearLocalData(savedSession.user);
+    store("session", null);
+  };
+
+  // হোম পেজের বড় বাটনগুলোর জায়গা
+  const heroButtons = document.querySelector(".btns");
+  if (heroButtons) {
+    addLink(heroButtons, "dashboard.html", "ড্যাশবোর্ডে যান", "btn");
+  }
+}
+
+// সাইন আউটের সময় ডিভাইসে থাকা হিসাব মুছে দেয়।
+// অনলাইনে এখনও পাঠানো হয়নি এমন কিছু থাকলে সেটা মোছা হবে না।
+function clearLocalData(user) {
+  const waiting = load("pending:" + user, {});
+  if (Object.keys(waiting).length === 0) {
+    localStorage.removeItem("days:" + user);
+    localStorage.removeItem("pending:" + user);
+  }
+  if (!load("unsent:" + user, false)) {
+    const photo = load("profile:" + user, {}).photo;
+    store("profile:" + user, { photo: photo });
+  }
 }

@@ -90,8 +90,9 @@ function countUp(to) {
   shown = to;
   const step = t => {
     if (shown !== to) return;
-    const p = Math.min(1, Math.max(0, (t - start) / 500));
-    $("total").textContent = "৳" + bn(Math.round(from + (to - from) * p));
+    const p = Math.min(1, Math.max(0, (t - start) / 900));
+    const smooth = 1 - Math.pow(1 - p, 3);
+    $("total").textContent = "৳" + bn(Math.round(from + (to - from) * smooth));
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -126,8 +127,15 @@ function update() {
     b.onclick = () => { month = m; tab("calp"); drawMonth("next"); $("cal").scrollIntoView({ behavior: "smooth" }); };
     $("months").append(b);
   });
-  $("monthSum").textContent = `এই মাসে জমা ৳${bn(monthTotal)}`;
+  $("monthSum").textContent = `${MONTHS[month]} মাসে জমা ৳${bn(monthTotal)}`;
 
+  $("monthName").textContent = MONTHS[month] + " মাসে";
+  const target = [7, 30, 100, 182, 365].find(function (days) {
+    return days > saved.size;
+  });
+  $("nextGoal").textContent = target
+    ? `পরের মাইলফলক ${bn(target)} দিন, আর ${bn(target - saved.size)} দিন বাকি`
+    : "পুরো বছর সম্পূর্ণ!";
   const goal = +profile().goal || 0;
   num($("sLeft"), ALL - total, "৳");
   $("sDays").textContent = `${bn(saved.size)}/৩৬৫`;
@@ -142,6 +150,8 @@ function update() {
   $("todayBtn").disabled = !today || saved.has(today);
   $("todayBtn").innerHTML = today ? (saved.has(today) ? 'আজকের জমা হয়েছে <i class="fa-solid fa-check" aria-hidden="true"></i>' : `আজ ৳${bn(today)} জমা দিন`)
     : days > 0 ? `${bn(days)} দিন পরে শুরু` : "২০২৭ শেষ";
+  $("todayHome").disabled = $("todayBtn").disabled;
+  $("todayHome").innerHTML = $("todayBtn").innerHTML;
   $("lucky").disabled = saved.size === 365;
 }
 
@@ -201,10 +211,37 @@ function apply(days, on) {
   sync();
 }
 
+// কোন দিনের জন্য প্রশ্ন করা হচ্ছে, সেটা এখানে থাকে
+let askDay = 0;
+let askSave = true;
+
+// দিনে চাপ দিলে সাথে সাথে জমা না করে আগে জিজ্ঞেস করে
 function toggle(n) {
-  document.querySelector(`[data-day="${n}"]`)?.classList.remove("pop");
-  void document.body.offsetWidth;
-  apply([n], !saved.has(n));
+  askDay = n;
+  askSave = !saved.has(n);
+
+  if (askSave) {
+    $("askTitle").textContent = "জমা করবেন?";
+    $("askText").textContent = `দিন ${bn(n)}: ৳${bn(n)} জমা হবে।`;
+    $("askYes").textContent = "হ্যাঁ, জমা করুন";
+  } else {
+    $("askTitle").textContent = "জমা বাতিল করবেন?";
+    $("askText").textContent = `দিন ${bn(n)}: ৳${bn(n)} হিসাব থেকে বাদ যাবে।`;
+    $("askYes").textContent = "হ্যাঁ, বাতিল করুন";
+  }
+
+  $("ask").showModal();
+}
+
+// "হ্যাঁ" চাপলে আসল কাজটা হবে
+function confirmToggle() {
+  $("ask").close();
+  const box = document.querySelector(`[data-day="${askDay}"]`);
+  if (box) {
+    box.classList.remove("pop");
+    void box.offsetWidth; // অ্যানিমেশন আবার চালানোর জন্য
+  }
+  apply([askDay], askSave);
 }
 
 function keep() {
@@ -245,7 +282,7 @@ function start() {
   pending = load("pending:" + session.user, {});
   preview();
   $("logout").innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> সাইন আউট';
-  tab("home");
+  tab(location.hash === "#profile" ? "prof" : "home");
   drawProfile();
   drawMonth();
   sync();
@@ -265,6 +302,22 @@ function go(step) {
   drawMonth(step > 0 ? "next" : "prev");
 }
 
+$("askYes").onclick = confirmToggle;
+$("askNo").onclick = function () {
+  $("ask").close();
+};
+
+// মেনুর "প্রোফাইল" বা "ড্যাশবোর্ড" চাপলে সেই ট্যাব খুলবে
+$("links").addEventListener("click", function (event) {
+  const address = event.target.getAttribute("href");
+  if (address === "dashboard.html#profile") {
+    tab("prof");
+  }
+  if (address === "dashboard.html#home") {
+    tab("home");
+  }
+});
+
 $("prev").onclick = () => go(-1);
 $("next").onclick = () => go(1);
 let x, y;
@@ -274,6 +327,7 @@ $("grid").ontouchend = e => {
   if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
 };
 $("todayBtn").onclick = () => { month = now.getMonth(); drawMonth(); toggle(today); };
+$("todayHome").onclick = $("todayBtn").onclick;
 $("lucky").onclick = () => {
   const left = [...Array(365)].map((_, i) => i + 1).filter(n => !saved.has(n));
   const n = left[Math.floor(Math.random() * left.length)];

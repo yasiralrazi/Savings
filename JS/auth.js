@@ -12,7 +12,7 @@ $("auth").onsubmit = async e => {
   const phone = signup ? digits($("phone").value) : "";
   if (signup && !/^(\+?88)?01[3-9]\d{8}$/.test(phone)) return say("সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।");
   if (signup && $("pass").value !== $("pass2").value) return say("দুটি পাসওয়ার্ড মিলছে না।");
-  if (!SCRIPT_URL.startsWith("https://")) return say("js/config.js ফাইলে Apps Script URL বসানো হয়নি।");
+  if (!SCRIPT_URL.startsWith("https://")) return say("সাইটটি এখনও চালু হয়নি। পরে চেষ্টা করুন।");
   const button = form.querySelector(".btn");
   button.disabled = true;
   say("অপেক্ষা করুন…");
@@ -28,3 +28,18 @@ $("auth").onsubmit = async e => {
   } catch { say("সার্ভারে যাওয়া যাচ্ছে না। ইন্টারনেট দেখুন।"); }
   button.disabled = false;
 };
+
+// পাসওয়ার্ড লেখার সময়ই জানিয়ে দেয় দুটো মিলছে কিনা
+if ($("pass2")) {
+  const checkMatch = function () {
+    if ($("pass2").value === "") {
+      say("");
+    } else if ($("pass").value === $("pass2").value) {
+      say("✓ পাসওয়ার্ড মিলেছে");
+    } else {
+      say("পাসওয়ার্ড এখনও মেলেনি");
+    }
+  };
+  $("pass").addEventListener("input", checkMatch);
+  $("pass2").addEventListener("input", checkMatch);
+}
