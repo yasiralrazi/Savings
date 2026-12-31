@@ -61,3 +61,18 @@
   .dash ~ footer { padding-bottom: 96px; }
   #toast { bottom: 90px; }
 }
+
+#prev,#next{min-width:44px}
+.goal-bar i{background:#a86f00}
+#sync{text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+/* পিল-স্টাইল নেভিগেশন, স্লাইড অ্যানিমেশন */
+.tabs{grid-template-columns:repeat(3,1fr);gap:0;isolation:isolate}
+.tabs::before{content:"";position:absolute;z-index:-1;border-radius:30px;background:var(--main);transition:transform .45s cubic-bezier(.34,1.4,.5,1)}
+.tabs button,.tabs [aria-current]{border:0;background:none;box-shadow:none!important;translate:none!important;color:var(--muted);font-weight:600;transition:color .3s,scale .15s}
+.tabs [aria-current]{color:var(--on)}
+.tabs.in-nav{position:relative;background:var(--soft);border-radius:30px;padding:4px;width:390px}
+.tabs.in-nav button{justify-content:center}
+.tabs.in-nav::before{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);transform:translateX(calc(var(--i,0)*100%))}
+.tabs.bottom{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border:1px solid var(--line);border-radius:34px;box-shadow:0 12px 32px rgba(10,20,50,.22)}
+.tabs.bottom::before{top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);transform:translateX(calc(var(--i,0)*100%))}

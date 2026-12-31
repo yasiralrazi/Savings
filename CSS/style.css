@@ -245,3 +245,22 @@ summary {
     animation: none;
   }
 }
+
+/* পাসওয়ার্ড বার্তা ও কনট্রাস্ট */
+#authMsg.ok{color:#1d7a4c}
+:root{--edge:#6f82ad}
+:root[data-theme=green]{--edge:#5f8a70}
+:root[data-theme=plum]{--edge:#a06d89}
+:root[data-theme=sunset]{--edge:#ab7050}
+:root[data-theme=teal]{--edge:#4f8a8e}
+:root[data-theme=dark]{--edge:#64897a}
+:root[data-theme=dark] #authMsg{color:#ff8a84}
+:root[data-theme=dark] #authMsg.ok{color:#6fcf9f}
+
+/* প্রিমিয়াম মেনু */
+.site{box-shadow:0 4px 24px rgba(20,40,80,.08)}
+#links a:not(.btn){font-weight:600}
+#links a.btn{border-radius:30px;box-shadow:0 6px 16px color-mix(in srgb,var(--main) 30%,transparent)}
+#menu{border:0;border-radius:50%;width:44px;background:var(--soft)}
+.pw input{flex:1;min-width:0}
+.pw button{flex:none;width:48px;padding:0}
