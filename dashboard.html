@@ -10,22 +10,23 @@
 </head>
 <body>
 <header class="site"><div class="in">
-<a class="logo" href="index.html"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i> Savings 2027</a>
-<button id="menu" aria-label="মেনু" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-<nav id="links"><a href="index.html">হোম</a><a href="login.html">লগইন</a><a class="btn" href="register.html">রেজিস্ট্রেশন</a></nav>
+<a class="logo" href="index.html"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Savings 2027</a>
+<button id="menu" aria-label="মেনু" aria-expanded="false">☰</button>
+<nav id="links"><a href="index.html">হোম</a><a href="login.html">লগইন</a><a class="btn" href="signup.html">সাইন আপ</a></nav>
 </div></header>
 <main class="dash" hidden>
-  <header class="row"><h1>আমার ড্যাশবোর্ড</h1><button id="logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> সাইন আউট</button></header>
+  <header class="row"><h1>আমার ড্যাশবোর্ড</h1><button id="logout" hidden><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> সাইন আউট</button></header>
   <button id="sync"></button>
   <div class="tabs"><button data-tab="home"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>ড্যাশবোর্ড</span></button><button data-tab="calp"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>ক্যালেন্ডার</span></button><button data-tab="prof"><i class="fa-solid fa-user" aria-hidden="true"></i><span>প্রোফাইল</span></button><button data-tab="set"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>থিম</span></button></div>
 
   <div data-panel="home">
     <section class="box who"><span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div><h2 id="pname"></h2><p class="muted" id="pmail"></p></div></section>
-    <section class="box" aria-live="polite">
+    <section class="box total-card" aria-live="polite">
       <span class="muted">মোট জমা</span><strong id="total">৳০</strong>
-      <div class="bar"><i id="fill"></i></div><p class="muted" id="stats"></p>
+      <div class="bar"><i id="fill"></i></div><p class="muted" id="stats"></p><p class="muted" id="nextGoal"></p>
     </section>
-    <section class="stats"><div><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span class="muted">বাকি</span><b id="sLeft">-</b></div><div><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span class="muted">জমা দিন</span><b id="sDays">-</b></div><div><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="muted">এ মাসে (বাছাই করা)</span><b id="sMonth">-</b></div><div><i class="fa-solid fa-fire" aria-hidden="true"></i><span class="muted">টানা সেরা</span><b id="sStreak">-</b></div><div><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span class="muted">দৈনিক গড়</span><b id="sAvg">-</b></div><div><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span class="muted">সবচেয়ে বড় জমা</span><b id="sMax">-</b></div><div><i class="fa-solid fa-percent" aria-hidden="true"></i><span class="muted">বছরের অগ্রগতি</span><b id="sPct">-</b></div><div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span class="muted">আমার লক্ষ্য</span><b id="sGoal">-</b></div></section>
+    <button id="todayHome" class="primary" style="width:100%; margin-top:14px"></button>
+    <section class="stats"><div hidden><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span class="muted">বাকি</span><b id="sLeft">-</b></div><div hidden><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span class="muted">জমা দিন</span><b id="sDays">-</b></div><div><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="muted"><span id="monthName">মাসের জমা</span></span><b id="sMonth">-</b></div><div><i class="fa-solid fa-fire" aria-hidden="true"></i><span class="muted">টানা সেরা</span><b id="sStreak">-</b></div><div hidden><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span class="muted">দৈনিক গড়</span><b id="sAvg">-</b></div><div hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span class="muted">সবচেয়ে বড় জমা</span><b id="sMax">-</b></div><div><i class="fa-solid fa-percent" aria-hidden="true"></i><span class="muted">বছরের অগ্রগতি</span><b id="sPct">-</b></div><div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span class="muted">আমার লক্ষ্য</span><b id="sGoal">-</b></div></section>
     <section class="box">
       <form id="add" class="row">
         <input id="amount" inputmode="numeric" placeholder="টাকার অঙ্ক লিখুন, যেমন ৫০০" aria-label="টাকার অঙ্ক">
@@ -39,7 +40,7 @@
   <div data-panel="calp">
     <section class="row"><button id="todayBtn" class="primary"></button><button id="lucky"><i class="fa-solid fa-dice" aria-hidden="true"></i> যেকোনো একটা দিন</button></section>
     <section id="cal" class="box">
-      <div class="row"><button id="prev" aria-label="আগের মাস"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><h2 id="title"></h2><button id="next" aria-label="পরের মাস"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+      <div class="row"><button id="prev" aria-label="আগের মাস">‹</button><h2 id="title"></h2><button id="next" aria-label="পরের মাস">›</button></div>
       <div class="grid" id="grid"></div><p class="muted" id="monthSum"></p>
     </section>
   </div>
@@ -48,7 +49,11 @@
     <section class="box who"><span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><label class="upload"><i class="fa-solid fa-camera" aria-hidden="true"></i> ছবি বদলান<input id="photo" type="file" accept="image/*" hidden></label></section>
     <section class="box"><h2>আমার তথ্য</h2><dl id="info"></dl></section>
     <form id="pform" class="box fields"><h2>তথ্য যোগ বা পরিবর্তন</h2>
-      <label>নাম<input name="name" type="text" ></label><label>ফোন<input name="phone" type="tel" readonly ></label><label>জন্ম তারিখ<input name="dob" type="date" ></label><label>পেশা<input name="job" type="text" ></label><label>ঠিকানা<input name="address" type="text" ></label><label>রক্তের গ্রুপ<input name="blood" type="text" ></label><label>জরুরি যোগাযোগ<input name="emergency" type="text" ></label><label>সঞ্চয়ের উদ্দেশ্য<input name="purpose" type="text" ></label><label>লক্ষ্যের অঙ্ক (৳)<input name="goal" type="number" min="1"></label>
+      <label>নাম<input name="name" type="text" ></label><label>ফোন<input name="phone" type="tel" readonly ></label><label>সঞ্চয়ের উদ্দেশ্য<input name="purpose" type="text" ></label><label>লক্ষ্যের অঙ্ক (৳)<input name="goal" type="number" min="1"></label>
+      <details>
+        <summary>আরও তথ্য (ঐচ্ছিক)</summary>
+        <div class="fields"><label>জন্ম তারিখ<input name="dob" type="date" ></label><label>পেশা<input name="job" type="text" ></label><label>ঠিকানা<input name="address" type="text" ></label><label>রক্তের গ্রুপ<input name="blood" type="text" ></label><label>জরুরি যোগাযোগ<input name="emergency" type="text" ></label></div>
+      </details>
       <button class="primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> তথ্য সেভ করুন</button>
       <p class="muted">তথ্য আপনার অ্যাকাউন্টে সেভ হয়। ছবি শুধু এই ডিভাইসে থাকে। ফোন নম্বর বদলানো যায় না।</p>
     </form>
@@ -58,6 +63,14 @@
     <section class="box"><h2>থিম বেছে নিন</h2><div class="themes"><button data-t="blue"><i class="fa-solid fa-circle" style="color:#2457d6"></i> নীল</button><button data-t="green"><i class="fa-solid fa-circle" style="color:#23805a"></i> সবুজ</button><button data-t="plum"><i class="fa-solid fa-circle" style="color:#8d3f6b"></i> বেগুনি-লাল</button><button data-t="sunset"><i class="fa-solid fa-circle" style="color:#b54a17"></i> সূর্যাস্ত</button><button data-t="teal"><i class="fa-solid fa-circle" style="color:#0b7480"></i> ফিরোজা</button><button data-t="dark"><i class="fa-solid fa-circle" style="color:#101c17"></i> ডার্ক</button></div></section>
   </div>
 </main>
+<dialog id="ask">
+  <h2 id="askTitle"></h2>
+  <p id="askText"></p>
+  <div class="row">
+    <button id="askNo">না, থাক</button>
+    <button id="askYes" class="primary">হ্যাঁ</button>
+  </div>
+</dialog>
 <dialog id="done"><i class="fa-solid fa-circle-check"></i><h2>জমা সফল</h2><p id="doneText"></p><form method="dialog"><button class="primary">ঠিক আছে</button></form></dialog>
 <div id="toast" class="row" role="status"><span id="msg"></span><button id="undo">ফিরিয়ে নিন</button></div>
 
