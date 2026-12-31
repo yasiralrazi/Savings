@@ -103,7 +103,6 @@ function update() {
   let run = 0, best = 0;
   for (let n = 1; n <= 365; n++) { run = saved.has(n) ? run + 1 : 0; best = Math.max(best, run); }
   countUp(total);
-  $("fill").style.width = total / ALL * 100 + "%";
   $("stats").textContent = `বাকি ৳${bn(ALL - total)}। ${bn(saved.size)}/৩৬৫ দিন জমা। সবচেয়ে লম্বা টানা ${bn(best)} দিন।`;
 
   document.querySelectorAll("[data-day]").forEach(b => {
@@ -137,12 +136,8 @@ function update() {
     ? `পরের মাইলফলক ${bn(target)} দিন, আর ${bn(target - saved.size)} দিন বাকি`
     : "পুরো বছর সম্পূর্ণ!";
   const goal = +profile().goal || 0;
-  num($("sLeft"), ALL - total, "৳");
-  $("sDays").textContent = `${bn(saved.size)}/৩৬৫`;
   num($("sMonth"), monthTotal, "৳");
   num($("sStreak"), best, "", " দিন");
-  num($("sAvg"), saved.size ? Math.round(total / saved.size) : 0, "৳");
-  num($("sMax"), Math.max(0, ...saved), "৳");
   num($("sPct"), Math.round(total / ALL * 100), "", "%");
   $("sGoal").textContent = goal ? `৳${bn(goal)} (${bn(Math.min(100, Math.round(total / goal * 100)))}%)` : "ঠিক করা হয়নি";
 
@@ -281,7 +276,6 @@ function start() {
   saved = new Set(load("days:" + session.user, []));
   pending = load("pending:" + session.user, {});
   preview();
-  $("logout").innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> সাইন আউট';
   tab(location.hash === "#profile" ? "prof" : "home");
   drawProfile();
   drawMonth();
@@ -336,7 +330,6 @@ $("lucky").onclick = () => {
 };
 $("undo").onclick = () => apply(last.days, !last.on);
 $("sync").onclick = () => sync();
-$("logout").onclick = () => signOut(false);
 $("amount").oninput = preview;
 $("add").onsubmit = e => {
   e.preventDefault();

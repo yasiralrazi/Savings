@@ -1,4 +1,4 @@
-// নতুন ফিচার: রিং, খালি অবস্থা, লক্ষ্য, ব্যাজ, শেয়ার, CSV, একসাথে জমা, নির্দেশিকা
+// নতুন ফিচার: রিং, খালি অবস্থা, লক্ষ্য, ব্যাজ, একসাথে জমা, নির্দেশিকা
 const MILESTONES = [7, 30, 100, 182, 365];
 let bulkMode = false;
 let chosen = new Set();
@@ -18,8 +18,7 @@ place(totalCard, "afterend",
   '<section class="box empty-state" id="emptyState"><h2>যাত্রা শুরু করুন</h2><p>প্রথম দিনের জমা মাত্র ৳১।</p><button class="primary" id="firstDay">প্রথম ৳১ জমান</button></section>');
 place(document.querySelector(".stats"), "afterend",
   '<section class="box"><h2>লক্ষ্যের অগ্রগতি</h2><div class="goal-bar"><i id="goalFill"></i></div><p class="muted" id="goalText"></p></section>' +
-  '<section class="box"><h2>আমার ব্যাজ</h2><div id="badges"></div></section>' +
-  '<section class="row"><button id="shareBtn">অগ্রগতি শেয়ার</button><button id="csvBtn">CSV ডাউনলোড</button></section>');
+  '<section class="box"><h2>আমার ব্যাজ</h2><div id="badges"></div></section>');
 place($("cal"), "beforeend",
   '<button id="bulkBtn">একসাথে কয়েক দিন বাছুন</button><div id="bulkBar" class="row" hidden><span id="bulkText"></span><button id="bulkSave" class="primary">জমা করুন</button></div>');
 
@@ -94,54 +93,6 @@ $("bulkSave").onclick = function () {
   apply(days, true);
 };
 $("firstDay").onclick = function () { toggle(1); };
-
-// ---------- ডাউনলোড ----------
-function download(blob, name) {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-}
-
-$("csvBtn").onclick = function () {
-  const rows = ["day,amount,date"];
-  [...saved].sort(function (a, b) { return a - b; }).forEach(function (n) {
-    const date = new Date(Date.UTC(2027, 0, n)).toISOString().slice(0, 10);
-    rows.push(`${n},${n},${date}`);
-  });
-  download(new Blob([rows.join("\n")], { type: "text/csv" }), "savings-2027.csv");
-};
-
-// ---------- শেয়ার কার্ড ----------
-$("shareBtn").onclick = function () {
-  const canvas = document.createElement("canvas");
-  canvas.width = 800;
-  canvas.height = 800;
-  const pen = canvas.getContext("2d");
-  pen.fillStyle = "#2457d6";
-  pen.fillRect(0, 0, 800, 800);
-  pen.fillStyle = "#ffffff";
-  pen.textAlign = "center";
-  pen.font = "bold 52px sans-serif";
-  pen.fillText("সঞ্চয় চ্যালেঞ্জ ২০২৭", 400, 200);
-  pen.font = "bold 120px sans-serif";
-  pen.fillText("৳" + bn(totalOf(saved)), 400, 430);
-  pen.font = "44px sans-serif";
-  pen.fillText(`${bn(saved.size)} / ৩৬৫ দিন জমা`, 400, 560);
-
-  canvas.toBlob(async function (blob) {
-    const file = new File([blob], "savings-2027.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file] });
-      } catch (error) {
-        // ব্যবহারকারী শেয়ার বাতিল করলে কিছু করার নেই
-      }
-    } else {
-      download(blob, "savings-2027.png");
-    }
-  });
-};
 
 // ---------- প্রথমবারের নির্দেশিকা ----------
 const STEPS = [

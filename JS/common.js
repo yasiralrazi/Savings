@@ -53,13 +53,6 @@ if ("IntersectionObserver" in window) {
 }
 const hero = document.querySelector(".hero");
 if (hero) {
-  for (let i = 0; i < 10; i++) {
-    const c = document.createElement("i");
-    c.className = "sky";
-    c.textContent = "৳";
-    c.style.cssText = `left:${i * 10 + 3}%;animation-delay:-${(i * 2.7 % 7).toFixed(1)}s`;
-    hero.prepend(c);
-  }
   const box = $("count"), names = ["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"];
   box.innerHTML = names.map(n => `<span><b></b>${n}</span>`).join("");
   const tick = () => {
