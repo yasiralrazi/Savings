@@ -16,18 +16,17 @@
 <nav id="links"><a href="index.html">হোম</a><a href="login.html">লগইন</a><a class="btn" href="signup.html">সাইন আপ</a></nav>
 </div></header>
 <main class="dash" hidden>
-  <header class="row"><h1>আমার ড্যাশবোর্ড</h1><button id="logout" hidden><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> সাইন আউট</button></header>
+  <header class="row"><h1>আমার ড্যাশবোর্ড</h1></header>
   <button id="sync"></button>
   <div class="tabs"><button data-tab="home"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>ড্যাশবোর্ড</span></button><button data-tab="calp"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>ক্যালেন্ডার</span></button><button data-tab="prof"><i class="fa-solid fa-user" aria-hidden="true"></i><span>প্রোফাইল</span></button><button data-tab="set"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>থিম</span></button></div>
 
   <div data-panel="home">
     <section class="box who"><span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div><h2 id="pname"></h2><p class="muted" id="pmail"></p></div></section>
     <section class="box total-card" aria-live="polite">
-      <span class="muted">মোট জমা</span><strong id="total">৳০</strong>
-      <div class="bar"><i id="fill"></i></div><p class="muted" id="stats"></p><p class="muted" id="nextGoal"></p>
+      <span class="muted">মোট জমা</span><strong id="total">৳০</strong><p class="muted" id="stats"></p><p class="muted" id="nextGoal"></p>
     </section>
     <button id="todayHome" class="primary" style="width:100%; margin-top:14px"></button>
-    <section class="stats"><div hidden><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span class="muted">বাকি</span><b id="sLeft">-</b></div><div hidden><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span class="muted">জমা দিন</span><b id="sDays">-</b></div><div><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="muted"><span id="monthName">মাসের জমা</span></span><b id="sMonth">-</b></div><div><i class="fa-solid fa-fire" aria-hidden="true"></i><span class="muted">টানা সেরা</span><b id="sStreak">-</b></div><div hidden><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span class="muted">দৈনিক গড়</span><b id="sAvg">-</b></div><div hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span class="muted">সবচেয়ে বড় জমা</span><b id="sMax">-</b></div><div><i class="fa-solid fa-percent" aria-hidden="true"></i><span class="muted">বছরের অগ্রগতি</span><b id="sPct">-</b></div><div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span class="muted">আমার লক্ষ্য</span><b id="sGoal">-</b></div></section>
+    <section class="stats"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="muted"><span id="monthName">মাসের জমা</span></span><b id="sMonth">-</b></div><div><i class="fa-solid fa-fire" aria-hidden="true"></i><span class="muted">টানা সেরা</span><b id="sStreak">-</b></div><div><i class="fa-solid fa-percent" aria-hidden="true"></i><span class="muted">বছরের অগ্রগতি</span><b id="sPct">-</b></div><div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span class="muted">আমার লক্ষ্য</span><b id="sGoal">-</b></div></section>
     <section class="box">
       <form id="add" class="row">
         <input id="amount" inputmode="numeric" placeholder="টাকার অঙ্ক লিখুন, যেমন ৫০০" aria-label="টাকার অঙ্ক">
@@ -81,5 +80,6 @@
 <script src="JS/common.js"></script>
 <script src="JS/dashboard.js"></script>
 <script src="JS/extras.js"></script>
+<script src="JS/layout.js"></script>
 </body>
 </html>
