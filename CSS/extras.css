@@ -1,0 +1,48 @@
+/* অগ্রগতি রিং */
+.total-card .bar { display: none; }
+#ring {
+  float: right;
+  width: 92px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, var(--main) 74%, transparent 76% 100%),
+    conic-gradient(#ffd45c calc(var(--p, 0) * 1%), rgba(255, 255, 255, 0.3) 0);
+}
+#ringText { color: #fff; }
+
+/* ক্যালেন্ডারের চিহ্ন */
+.grid button.saved { background: var(--main); border-color: var(--main); color: var(--on); }
+.grid button.saved small { color: var(--on); }
+.grid button.saved small::after { content: " ✓"; }
+.grid button.today { outline: 3px solid #e0a526; outline-offset: 1px; }
+.grid button.chosen { border: 2px dashed var(--main); background: rgba(224, 165, 38, 0.3); }
+#bulkBtn { width: 100%; margin-top: 8px; }
+
+.empty-state { text-align: center; }
+.goal-bar { height: 10px; border-radius: 9px; background: rgba(128, 128, 128, 0.2); overflow: hidden; }
+.goal-bar i { display: block; height: 100%; background: #e0a526; transition: width 0.6s; }
+#badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { padding: 4px 12px; border-radius: 20px; border: 1px dashed var(--edge); color: var(--muted); }
+.badge.done { border-style: solid; background: #ffe6a8; color: #4a3300; }
+
+/* মোবাইলে নিচের মেনু */
+@media (max-width: 600px) {
+  .dash .tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 30;
+    margin: 0;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: var(--card);
+    border-top: 1px solid var(--edge);
+  }
+  .dash { padding-bottom: 100px; }
+  #toast { bottom: 90px; }
+}
+@media (max-width: 600px) { .dash ~ footer { padding-bottom: 96px; } }
